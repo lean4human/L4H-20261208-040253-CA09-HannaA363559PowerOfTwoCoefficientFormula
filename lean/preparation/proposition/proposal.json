@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A(x)=\\sum_{j\\in\\mathbb Z}x^j(3+x^j)^{2j}.",
+      "id": "bilateral-generating-function",
+      "lean_fragment": "(∑ j ∈ Finset.range (m + 1),\n      coeff m ((X : ℂ⟦X⟧) ^ j * (C (3 : ℂ) + X ^ j) ^ (2 * j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "x^{2k^2-k}((1+3x^k)^{2k})^{-1}",
+      "id": "coefficient-convention",
+      "lean_fragment": "∑ k ∈ Finset.Icc 1 m,\n      coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) * ((1 + C (3 : ℂ) * X ^ k) ^ (2 * k))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(2^n)=9^{2^n}.",
+      "id": "power-of-two-identity",
+      "lean_fragment": "∀ n : ℕ, 0 < n → a (2 ^ n) = (9 : ℂ) ^ (2 ^ n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
+  "reading": {
+    "en": {
+      "contribution": "The registered proposition spells out the two finite formal coefficient sums and states the identity for every positive natural exponent.",
+      "credit": "Paul D. Hanna added both conjectures in OEIS A363559 revision 2 on 1 August 2023. Loning deposited the corresponding Lean proof in TrureTuring commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2 on 22 October 2026.",
+      "motivation": "Evaluate the coefficients at all positive powers of two in Hanna's bilateral generating function with parameter 3.",
+      "statement": "Let \\(a(m)=[x^m]A(x)\\) for \\(m\\in\\mathbb N\\), where the following generating function is interpreted coefficientwise over \\(\\mathbb C\\).\n\\[\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(3+x^j)^{2j}.\n\\]\nHanna conjectured that for every natural number \\(n>0\\),\n\\[\na(2^n)=9^{2^n}.\n\\]",
+      "title": "Hanna's A363559 power-of-two coefficient formula"
+    },
+    "zh": {
+      "contribution": "登记命题以两个有限和明确形式系数的取法，保留对全部正自然数指数的恒等式。",
+      "credit": "Paul D. Hanna 于 2023 年 8 月 1 日在 OEIS A363559 第 2 版提出猜想。Loning 于 2026 年 10 月 22 日在 TrureTuring 提交 4ed81786a40baffd285ff1aceb0664bf9eca54f2 中收录相应的 Lean 证明。",
+      "motivation": "求 Hanna 双边生成函数在参数为 3、下标为 2 的正整数次幂时的全部系数。",
+      "statement": "对 \\(m\\in\\mathbb N\\)，令 \\(a(m)=[x^m]A(x)\\)，下式给出生成函数，并在 \\(\\mathbb C\\) 上按系数解释。\n\\[\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(3+x^j)^{2j}.\n\\]\nHanna 猜想，对每个自然数 \\(n>0\\)，有\n\\[\na(2^n)=9^{2^n}.\n\\]",
+      "title": "Hanna 的 OEIS A363559 中下标为 2 的幂的系数公式"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-040253-CA09-HannaA363559PowerOfTwoCoefficientFormula",
+  "review_scope": {
+    "boundary_cases": "At j=0 the summand is 1. At m=0 the negative range is empty and a(0)=1. For k≥1 the denominator has constant term 1 and 2k²−k≥k. At n=0 one would have a(1)=10 rather than 9. The conjecture begins at n=1, where a(2)=81.",
+    "correspondence": {
+      "conclusion": "For every such n, a(2^n) is 9^(2^n), with the coefficients and right-hand side embedded in ℂ.",
+      "correspondence": "The integer polynomial and inverse series agree with the source summands after splitting at zero. Their respective lower degrees j and 2k²−k bound all the contributions at degree m by j≤m and k≤m. The frozen theorem quantifies over exactly the source exponents.",
+      "definitions": "a(m) is [x^m] of the bilateral generating function, using the formal expansion at x=0. Split j≥0 and j=−k with k≥1 and collect the indicated coefficients.",
+      "hypotheses": "The sequence parameter is 3 and the exponent n ranges over the natural numbers with 0<n. The coefficient index m ranges over the natural numbers.",
+      "reviewer": "site-review-ife8BtauHCc9i7beVi8qys0Q63Grntqk-pmciKW2ILc",
+      "scope": "The standalone A363559 power-of-two conjecture. The same OEIS revision also states a prime-index formula as a separate conjecture. The alternate displays for A(x) and A(x²) supply context for the generating function, whose defining formula here is (1.a).",
+      "source_statement": "OEIS A363559 revision 2, NAME and FORMULA (1.a), and the FORMULA line a(2^n) = 9^(2^n) for n > 0 (conjecture)."
+    },
+    "dependencies": "The exact frozen proposition uses Mathlib's formal power series inverse and coefficient operation. Its source interpretation needs only the formal identity x^(−k)(3+x^(−k))^(−2k) = x^(2k²−k)((1+3x^k)^(2k))⁻¹ and the two lower degree bounds.",
+    "domains": "The summation index ranges over all integers. The two natural-number ranges implement its nonnegative and negative parts. The coefficient degree m and the exponent n are natural numbers. Coefficients are complex via the canonical embedding of the integer coefficients.",
+    "nonvacuity": "The a(m) definition always gives a finite coefficient sum, and the hypothesis 0<n is satisfied already by n=1.",
+    "preparer": "site-publication-f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
+    "reviewer": "site-review-ife8BtauHCc9i7beVi8qys0Q63Grntqk-pmciKW2ILc",
+    "source_sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a",
+    "target_digest": "07e922b6749e38ce143808ffbcffcfc12be4d26688de9baf86f914f2795477c5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A363559, %N, %F (1.a), and %F “a(2^n) = 9^(2^n) for n > 0 (conjecture).”",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna added this conjecture in OEIS A363559 revision 2 on 1 August 2023. The TrureTuring Lean proof was deposited by Loning on 22 October 2026 and is recorded in OeisA363559PowerOfTwo.result.",
+    "revision": "f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
+    "sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a"
+  },
+  "source_digest": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a",
+  "sources": {
+    "README.md": {
+      "sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Complex.Basic\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  let a (m : ℕ) : ℂ :=\n    (∑ j ∈ Finset.range (m + 1),\n      coeff m ((X : ℂ⟦X⟧) ^ j * (C (3 : ℂ) + X ^ j) ^ (2 * j))) +\n    ∑ k ∈ Finset.Icc 1 m,\n      coeff m ((X : ℂ⟦X⟧) ^ (2 * k ^ 2 - k) * ((1 + C (3 : ℂ) * X ^ k) ^ (2 * k))⁻¹)\n  ∀ n : ℕ, 0 < n → a (2 ^ n) = (9 : ℂ) ^ (2 ^ n)\n",
+    "state": "preparing",
+    "target_digest": "07e922b6749e38ce143808ffbcffcfc12be4d26688de9baf86f914f2795477c5"
+  },
+  "target_id": "proposition"
+}
