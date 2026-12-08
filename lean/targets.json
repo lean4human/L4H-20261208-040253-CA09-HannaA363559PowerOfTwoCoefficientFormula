@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-040253-CA09-HannaA363559PowerOfTwoCoefficientFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(a(m)=[x^m]A(x)\\) for \\(m\\in\\mathbb N\\), where the following generating function is interpreted coefficientwise over \\(\\mathbb C\\).\n\\[\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(3+x^j)^{2j}.\n\\]\nHanna conjectured that for every natural number \\(n>0\\),\n\\[\na(2^n)=9^{2^n}.\n\\]",
+          "title": "Hanna's A363559 power-of-two coefficient formula",
+          "value": "This identity evaluates all coefficients at positive powers of two in the bilateral generating function. Each equals the contribution from the positive summand of the same index, despite other summands contributing to the same degree."
+        },
+        "zh": {
+          "statement": "对 \\(m\\in\\mathbb N\\)，令 \\(a(m)=[x^m]A(x)\\)，下式给出生成函数，并在 \\(\\mathbb C\\) 上按系数解释。\n\\[\nA(x)=\\sum_{j\\in\\mathbb Z}x^j(3+x^j)^{2j}.\n\\]\nHanna 猜想，对每个自然数 \\(n>0\\)，有\n\\[\na(2^n)=9^{2^n}.\n\\]",
+          "title": "Hanna 的 OEIS A363559 中下标为 2 的幂的系数公式",
+          "value": "这条恒等式给出双边生成函数在下标为 2 的正整数次幂处的全部系数。同一次数还可能有其他求和项的贡献，但总系数恰等于该正下标项所贡献的系数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A363559, %N, %F (1.a), and %F “a(2^n) = 9^(2^n) for n > 0 (conjecture).”",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna added this conjecture in OEIS A363559 revision 2 on 1 August 2023. The TrureTuring Lean proof was deposited by Loning on 22 October 2026 and is recorded in OeisA363559PowerOfTwo.result.",
+        "revision": "f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
+        "sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a"
+      },
+      "state": "preparing",
+      "target_digest": "07e922b6749e38ce143808ffbcffcfc12be4d26688de9baf86f914f2795477c5"
+    }
+  }
 }
