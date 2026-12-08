@@ -24,6 +24,30 @@
           "value": "这条恒等式给出双边生成函数在下标为 2 的正整数次幂处的全部系数。同一次数还可能有其他求和项的贡献，但总系数恰等于该正下标项所贡献的系数。"
         }
       },
+      "review": {
+        "boundary_cases": "At j=0 the summand is 1. At m=0 the negative range is empty and a(0)=1. For k≥1 the denominator has constant term 1 and 2k²−k≥k. At n=0 one would have a(1)=10 rather than 9. The conjecture begins at n=1, where a(2)=81.",
+        "correspondence": {
+          "conclusion": "For every such n, a(2^n) is 9^(2^n), with the coefficients and right-hand side embedded in ℂ.",
+          "correspondence": "The integer polynomial and inverse series agree with the source summands after splitting at zero. Their respective lower degrees j and 2k²−k bound all the contributions at degree m by j≤m and k≤m. The frozen theorem quantifies over exactly the source exponents.",
+          "definitions": "a(m) is [x^m] of the bilateral generating function, using the formal expansion at x=0. Split j≥0 and j=−k with k≥1 and collect the indicated coefficients.",
+          "hypotheses": "The sequence parameter is 3 and the exponent n ranges over the natural numbers with 0<n. The coefficient index m ranges over the natural numbers.",
+          "reviewer": "site-review-ife8BtauHCc9i7beVi8qys0Q63Grntqk-pmciKW2ILc",
+          "scope": "The standalone A363559 power-of-two conjecture. The same OEIS revision also states a prime-index formula as a separate conjecture. The alternate displays for A(x) and A(x²) supply context for the generating function, whose defining formula here is (1.a).",
+          "source_statement": "OEIS A363559 revision 2, NAME and FORMULA (1.a), and the FORMULA line a(2^n) = 9^(2^n) for n > 0 (conjecture)."
+        },
+        "dependencies": "The exact frozen proposition uses Mathlib's formal power series inverse and coefficient operation. Its source interpretation needs only the formal identity x^(−k)(3+x^(−k))^(−2k) = x^(2k²−k)((1+3x^k)^(2k))⁻¹ and the two lower degree bounds.",
+        "domains": "The summation index ranges over all integers. The two natural-number ranges implement its nonnegative and negative parts. The coefficient degree m and the exponent n are natural numbers. Coefficients are complex via the canonical embedding of the integer coefficients.",
+        "evidence": {
+          "audit_sha256": "7c6c497e34de511418529fbc6d044fbb53d955e9305ce68297428889ca1656de",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9d0cc974dc59297f18751ff62ef8f202d7b0d66dfb938fd6b6d610e6f18b06c6"
+        },
+        "nonvacuity": "The a(m) definition always gives a finite coefficient sum, and the hypothesis 0<n is satisfied already by n=1.",
+        "preparer": "site-publication-f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
+        "reviewer": "site-review-ife8BtauHCc9i7beVi8qys0Q63Grntqk-pmciKW2ILc",
+        "source_sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a",
+        "target_digest": "07e922b6749e38ce143808ffbcffcfc12be4d26688de9baf86f914f2795477c5"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "f8485a905ab24e52d4c7c3269e2c38fe5353e07c",
         "sha256": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "07e922b6749e38ce143808ffbcffcfc12be4d26688de9baf86f914f2795477c5"
     }
   }
