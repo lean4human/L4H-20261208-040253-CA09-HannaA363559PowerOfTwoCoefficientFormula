@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The j=0 value is 1 and j=m is included. Every j>m has vanishing degree-m coefficient.",
+      "clause": "bilateral-generating-function",
+      "conclusion": "The first sum covers every nonnegative source index contributing to degree m.",
+      "definitions": "For j≥0 the formal summand is X^j(C(3)+X^j)^(2j). The negative part belongs to the coefficient-convention clause.",
+      "dependencies": "Degree lower bound j follows from the factor X^j in the power series ring over ℂ.",
+      "hypotheses": "The natural degree m is fixed when extracting each coefficient. The sequence parameter is 3.",
+      "nonvacuity": "At degree m=0 the summation range consists of j=0, whose constant value is 1, so this part contributes to the source sequence.",
+      "quantifiers": "OEIS sums j from minus infinity to plus infinity. The target splits j≥0 and j=−k for k≥1.",
+      "scope_and_credit": "Hanna's A363559 revision 2 NAME and FORMULA (1.a).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k=1 the lower degree is 1. For m=0 the negative range is empty. When k>m, the lower degree 2k²−k is at least k and exceeds m.",
+      "clause": "coefficient-convention",
+      "conclusion": "At degree m, summing the negative source coefficients over Finset.Icc 1 m is exact.",
+      "definitions": "Factor 3+X^(−k)=X^(−k)(1+3X^k). The resulting power of X is 2k²−k and the remaining factor is the inverse of (1+3X^k)^(2k).",
+      "dependencies": "Formal power series inverse for a unit, the Laurent monomial rewrite, and coefficient vanishing below a monomial shift.",
+      "hypotheses": "k≥1 gives constant coefficient 1 for the series being inverted.",
+      "nonvacuity": "The inverse is defined in ℂ[[X]] by its nonzero constant coefficient. The negative term for k=1 contributes 1 to a(1).",
+      "quantifiers": "All negative integers are j=−k for unique k≥1. The coefficient at every natural m uses the contributors with k≤m.",
+      "scope_and_credit": "Coefficientwise interpretation of Hanna's FORMULA (1.a) at x=0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first exponent is 1 with a(2)=81. Degree 1 has coefficient 10 and the source excludes the exponent 0.",
+      "clause": "power-of-two-identity",
+      "conclusion": "The equality in the target is exactly a(2^n)=9^(2^n).",
+      "definitions": "a is the sequence defined from the two source coefficient sums. The natural index is 2^n and the right-hand side is the complex numeral 9 raised to that natural power.",
+      "dependencies": "Only the frozen coefficient definition is needed in the proposition. The fixed TrureTuring result proves this proposition.",
+      "hypotheses": "0<n is the complete condition on the exponent.",
+      "nonvacuity": "The instance n=1 is in the domain, and the coefficient is defined for every instance.",
+      "quantifiers": "Every natural exponent n with 0<n, with no upper bound.",
+      "scope_and_credit": "Paul D. Hanna added both conjectures in OEIS A363559 revision 2 on 1 August 2023. Loning deposited the corresponding Lean proof in TrureTuring commit 4ed81786a40baffd285ff1aceb0664bf9eca54f2 on 22 October 2026. The independently stated prime-index conjecture has a different domain and formula.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9d0cc974dc59297f18751ff62ef8f202d7b0d66dfb938fd6b6d610e6f18b06c6",
+  "repository": "lean4human/L4H-20261208-040253-CA09-HannaA363559PowerOfTwoCoefficientFormula",
+  "reviewer_operation": "site-review-ife8BtauHCc9i7beVi8qys0Q63Grntqk-pmciKW2ILc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the August 2023 OEIS history diff for revision 2, the internal entry, the frozen English manuscript and bilingual publication, and the exact Target.lean. The three clauses account for the defining bilateral function, its formal coefficients, and the complete line for positive powers of two. The prime-index formula has its own line and quantifier in the source. The fixed TrureTuring theorem was checked against the frozen proposition by definitional equality and compilation.",
+  "source_digest": "646606f16947cacf85ab1f280febb14afd1487622df3793a21dc50cd9e71ad4a",
+  "target_id": "proposition"
+}
